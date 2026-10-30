@@ -1,0 +1,164 @@
+# Modules
+
+This page describes what each functional module of GeDocs actually does today. It was verified against upstream commit `4a17c20` (2026-04-08). Endpoint details are in the [API Reference](API-Reference), roles in [Roles and Permissions](Roles-and-Permissions) and the tables in the [Data Model](Data-Model).
+
+The user interface is in Spanish only. Menu labels are quoted as they appear, with the English meaning in parentheses.
+
+## Contents
+
+- [Authentication and registration](#authentication-and-registration)
+- [User management](#user-management)
+- [Sheets](#sheets)
+- [Dependencies](#dependencies)
+- [File explorer](#file-explorer)
+- [Electronic index](#electronic-index)
+- [PQRS](#pqrs)
+- [PDF builder and response letters](#pdf-builder-and-response-letters)
+- [Excel export](#excel-export)
+- [Notifications](#notifications)
+- [User profile](#user-profile)
+- [Scheduled task](#scheduled-task)
+- [Not implemented](#not-implemented)
+
+## Authentication and registration
+
+- Login and registration are Breeze based Inertia pages (`resources/js/Pages/Auth`). Password reset and email verification use the standard Breeze flow.
+- Registration is open to the roles Aprendiz and Instructor. New accounts are `pending` until approved (see [Roles and Permissions](Roles-and-Permissions#registration-and-approval)).
+- The interface authenticates with the session cookie. A separate token login (`POST /api/login`) exists for API clients.
+- Password reset emails use Laravel's default notification. With `MAIL_MAILER=log` (the value in `.env.example`) emails are written to the log and not delivered.
+
+## User management
+
+Pages: "Aprendices" (apprentices) and "Instructores" (instructors), under the profile settings menu (`/users/aprendiz`, `/users/instructor`).
+
+- Search by name, email or document number, list, detail panel, edit and delete.
+- An Instructor can edit only apprentices of their own sheets. An Admin manages both groups.
+- Approving a registration is done from the Notifications page, not from the user list.
+
+## Sheets
+
+Page: "Fichas" (`/sheets`), visible to Admin. A sheet is identified by its number.
+
+- Creating a sheet also creates its single window dependency ("Ventanilla Unica"), the folder of the current year and the folder "Ventanilla Única" inside it.
+- Sheets are soft deleted. The `state` field (`Activa`, `Cancelada`, `Finalizada`) decides whether a sheet is usable.
+- Users (instructors and apprentices) are linked to sheets through the pivot table.
+- Setting a sheet's `active` flag to true clears the flag on every other sheet.
+
+## Dependencies
+
+Page: "Dependencias" (`/dependencies`), visible to all roles.
+
+- A dependency belongs to one sheet. Creating a dependency also creates a folder with its name inside the current year folder.
+- "Ventanilla Unica" is protected against renaming and deletion.
+- A dependency is the destination of PQRS and the owner scope for `Dependencia` and `Aprendiz` users.
+
+## File explorer
+
+Page: "Explorador" (`/explorer`).
+
+### Navigation
+
+1. Select a sheet from "Mis Fichas" (my sheets).
+2. Select a year ("Periodos Anuales"). Creating a year ("Crear Nuevo Año") generates the default folder tree.
+3. Browse folders. A folder tree drawer and breadcrumb are available. Search, a dependency filter and a list or grid toggle are in the toolbar.
+
+### Default folder tree
+
+`FolderStructureService` creates 63 folders per year: 3 sections, 2 subsections, series and subseries (acts, circulars, reports, petitions, contracts, and so on). They are ordinary rows of the `folders` table with a `department` label. There are no separate series or subseries tables and no editable catalog.
+
+### Upload and naming
+
+- Drag and drop or button upload. The upload dialog accepts PDF files. The server accepts any type up to 50 MB per file.
+- The stored name is `{hierarchy code}-ENV-{year}-{sequence}-{hash10}-{original name}`. The sequence is a global counter and the hash is the SHA256 of the content.
+- Duplicate detection by hash is not implemented. Conversion to PDF/A is not implemented.
+
+### Selection and actions
+
+- Multiple selection: Shift plus click, or the "Selección múltiple" checkbox. Ctrl plus click is not supported.
+- The three dots menu of an item has "Descargar" (download), "Detalles" (details), "Editar" (rename), "Mover" (move) and "Mover a la papelera" (move to trash).
+- The "Acciones" menu has "Nueva Carpeta", "Subir Archivo", "Crear PDF" and "Generar TRD" (Excel export).
+- Files open in a new browser tab. There is no embedded PDF viewer. PDF thumbnails are used only inside PQR attachments.
+- There is no right click context menu.
+- Create, rename, move and trash actions are shown to Admin and Instructor only.
+
+### Trash
+
+"Papelera" lists inactive folders and files. Deleting is logical (`active = false`) and recursive. Restoring reverses it. A trashed file produces no deletion record or act.
+
+### Download
+
+Single files and ZIP archives of mixed selections. The ZIP keeps the folder structure.
+
+## Electronic index
+
+Page: `/electronic-index`, reached from the "Indice" link inside a dependency folder.
+
+It is a frontend only table: it reads the same data as the explorer for a sheet, year and dependency folder and shows file code, hash and metadata with download and trash actions. There is no dedicated controller, table or export.
+
+## PQRS
+
+PQRS are petitions, complaints, claims and suggestions submitted by citizens or users. Pages: "Bandeja de Entrada" (inbox, `/`), "Enviados" (sent, `/outbox`), "Vencidos" (expired, `/archive`) and the creation form (`/form`).
+
+### Lifecycle
+
+1. **Creation.** `POST /api/pqrs` or the form at `/form`. The PQR is linked to an active sheet and by default to the single window dependency of that sheet. The citizen may choose a dependency. The form includes consent text for personal data (Law 1581 of 2012).
+2. **Receipt.** Every attached PDF gets a cover page with a QR code and is copied into the explorer. A "Constancia de Recibido" (receipt) PDF is generated when a dependency is assigned.
+3. **Assignment.** Admin or Instructor selects a dependency and a deadline of 10, 15 or 30 days from the reader panel ("Asignar fecha límite" button). The deadline is shown with colors: more than 80 percent of the time left is green, 40 to 80 percent is yellow, below 40 percent is red, and past due shows "Vencida".
+4. **Response.** The reader panel opens the response letter editor (`/pqr/responder/{id}`). `POST /api/pdf/generate-response` builds the letter, merges the supporting PDFs, stores it, assigns a sent radicado and emails the citizen.
+5. **Alternative responses.** `POST /api/pqrs/{id}/respond` and `POST /api/pqr/{id}/finalize` exist in the API (text response and closing) but are not called by the current interface.
+6. **Archive.** A PQR is archived manually (`archived = true`) or automatically (see [Scheduled task](#scheduled-task)).
+
+### Communications
+
+A communication is a message in the PQR thread. `POST /api/pqr/{id}/comunicaciones` can generate a public reply link valid for 7 days. The email that would send the link is disabled in the code, so the link is only returned in the API response. The page that opens the link (`/pqr/responder/{id}`) is public, but the final submit of the letter requires login.
+
+### Visibility
+
+See the role table in [Roles and Permissions](Roles-and-Permissions#capability-matrix).
+
+### Statuses
+
+`response_status` is `pending`, `responded` or `closed`. `state` is true once answered. `archived` hides the PQR from the inbox.
+
+## PDF builder and response letters
+
+Page: "Crear PDF" (`/create-pdf`), reached from the explorer "Acciones" menu.
+
+- Document types: letter, circular, act, report and certificate ("carta", "circular", "acta", "informe", "constancia").
+- The user can store a default logo and default footer text, saved on the user record.
+- The result is saved in the chosen explorer folder with the standard name format.
+- A response letter for a PQR uses the same template, always as a letter, and is merged with supporting PDFs.
+
+## Excel export
+
+"Generar TRD" in the explorer downloads an Excel file with the sheets "Recibidos" (received) and "Enviados" (sent). The name suggests a retention schedule (TRD), but the content is a PQRS register. See the [API Reference](API-Reference#excel-export) for columns and filters.
+
+## Notifications
+
+- Bell dropdown in the header and the page `/notifications`. Visible to Admin and Instructor.
+- The only notification generated by the system is "new user registered" (database channel).
+- There are no notifications for approaching deadlines, successful uploads, generated documents or role changes, and users cannot configure notification frequency.
+- Emails: `PQRResponseMail` is sent when a PQR is answered. Password reset and verification emails come from Laravel.
+
+## User profile
+
+Page: `/profile`. Update name and email, change password, upload a profile photo and delete the account.
+
+## Scheduled task
+
+The command `pqrs:auto-archive-expired` archives every PQR that is not archived, still `pending` and past its deadline. It is scheduled every ten minutes in `routes/console.php` and is also executed every time the PQR list endpoints are called. For the schedule to run on a server, the Laravel scheduler must be started (see [Getting Started](Getting-Started#scheduler)).
+
+## Not implemented
+
+The original documentation and user stories describe the following features. They do not exist in the code. The status per acceptance criterion is in [User Stories](User-Stories).
+
+- Conversion of uploaded files to PDF/A.
+- Duplicate detection by hash on upload.
+- Automatic generation of acts on deadline expiration or on document deletion.
+- Deadlines on folders or sheets and automatic blocking of uploads after expiration.
+- Change history or audit log of users.
+- Series and subseries as separate configurable entities.
+- A database locked, unique consecutive radicado.
+- "Return to single window" action for PQRS.
+- Notifications for deadlines and uploads, and user configurable notifications.
+- Internationalization, language switch and dark mode.
