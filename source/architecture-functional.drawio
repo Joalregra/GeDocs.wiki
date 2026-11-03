@@ -1,0 +1,209 @@
+<mxfile host="app.diagrams.net" agent="GeDocs docs" version="24.0.0">
+  <diagram id="gedocs-functional" name="Functional diagram">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Functional diagram" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="400" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Lane labels -->
+        <mxCell id="lane1" value="Actors" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="85" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" value="Access" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="260" y="150" width="200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" value="Core modules" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="540" y="80" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4" value="Storage" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="80" width="140" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Actors -->
+        <mxCell id="actAdmin" value="Admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="150" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="actInstructor" value="Instructor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="150" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="actAprendiz" value="Aprendiz" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="150" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="actDependencia" value="Dependencia" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="150" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="actCitizen" value="Citizen (anonymous)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="150" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Authentication -->
+        <mxCell id="auth" value="&lt;b&gt;Authentication&lt;/b&gt;&lt;br&gt;Login, registration with approval, password reset.&lt;br&gt;Session for the web interface, Sanctum token for the API." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="260" y="180" width="200" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- Core modules -->
+        <mxCell id="modOrg" value="&lt;b&gt;Organization&lt;/b&gt;&lt;br&gt;Users, Sheets, Dependencies" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="110" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="modDoc" value="&lt;b&gt;Document management&lt;/b&gt;&lt;br&gt;Explorer, upload with SHA256 hash, folder tree, trash and restore, ZIP download, electronic index" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="260" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="modPqrs" value="&lt;b&gt;PQRS&lt;/b&gt;&lt;br&gt;Create, Assign to dependency, Deadline, Respond with PDF letter, Archive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="410" width="240" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Scheduler -->
+        <mxCell id="scheduler" value="&lt;b&gt;Scheduler&lt;/b&gt;&lt;br&gt;Auto archive expired PQRS every 10 minutes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="260" y="430" width="200" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Storage -->
+        <mxCell id="dbMysql" value="MySQL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="110" width="140" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dbDisk" value="Public disk&lt;br&gt;(files, PDFs)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="350" width="140" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Support services (container with four items) -->
+        <mxCell id="support" value="Support services" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="540" y="590" width="610" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="supPdf" value="PDF builder and merger" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="support">
+          <mxGeometry x="15" y="40" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="supExcel" value="Excel register" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="support">
+          <mxGeometry x="165" y="40" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="supNotif" value="Notifications (registration requests)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="support">
+          <mxGeometry x="315" y="40" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="supEmail" value="Email" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="support">
+          <mxGeometry x="465" y="40" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: actors to authentication -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.2;" edge="1" parent="1" source="actAdmin" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.4;" edge="1" parent="1" source="actInstructor" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.6;" edge="1" parent="1" source="actAprendiz" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" edge="1" parent="1" source="actDependencia" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Citizen to PQRS -->
+        <mxCell id="e5" value="Create PQR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.85;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="actCitizen" target="modPqrs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Authentication to core modules -->
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="auth" target="modOrg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="auth" target="modDoc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.7;entryX=0;entryY=0.1;" edge="1" parent="1" source="auth" target="modPqrs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Scheduler to PQRS -->
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.4;" edge="1" parent="1" source="scheduler" target="modPqrs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Core modules to MySQL -->
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="modOrg" target="dbMysql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.3;entryX=0;entryY=0.6;" edge="1" parent="1" source="modDoc" target="dbMysql">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="293" />
+              <mxPoint x="840" y="182" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.2;entryX=0;entryY=0.8;" edge="1" parent="1" source="modPqrs" target="dbMysql">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="432" />
+              <mxPoint x="870" y="206" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Core modules and PDF builder to Public disk -->
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.7;entryX=0;entryY=0.25;" edge="1" parent="1" source="modDoc" target="dbDisk">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="337" />
+              <mxPoint x="900" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.6;entryX=0;entryY=0.6;" edge="1" parent="1" source="modPqrs" target="dbDisk">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="476" />
+              <mxPoint x="930" y="422" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="supPdf" target="dbDisk">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="725" />
+              <mxPoint x="1190" y="725" />
+              <mxPoint x="1190" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Core modules to support services -->
+        <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=0;exitY=0.8;entryX=0.5;entryY=0;" edge="1" parent="1" source="modDoc" target="supPdf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="348" />
+              <mxPoint x="520" y="570" />
+              <mxPoint x="620" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=0.333;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="modPqrs" target="supPdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=0.958;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="modPqrs" target="supExcel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=0.8;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="modPqrs" target="supEmail">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="732" y="560" />
+              <mxPoint x="1070" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.8;entryX=0.5;entryY=0;" edge="1" parent="1" source="modOrg" target="supNotif">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="198" />
+              <mxPoint x="810" y="575" />
+              <mxPoint x="920" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
