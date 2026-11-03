@@ -6,6 +6,11 @@
 
 - [Getting Started](Getting-Started)
 
+**Interface**
+
+- [Screenshots](Screenshots)
+- [Figma mockups](https://www.figma.com/design/CivbQzrHOjt1lqVruvMF9x/Gesti%C3%B3n-Documental?node-id=390-519&t=BLVE68lb8aMjBG7q-0)
+
 **Design**
 
 - [Architecture](Architecture)
