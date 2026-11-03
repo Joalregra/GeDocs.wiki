@@ -92,4 +92,8 @@ The project was designed with the following Colombian and international referenc
 
 Visual Studio Code (editor), GitHub (version control), Figma (interface mockups), Postman (API testing), Laravel Pail (log viewer), Laravel Pint (code formatter), Laravel Sail (declared, not configured) and Concurrently (parallel development processes).
 
-Figma mockups: <https://www.figma.com/design/CivbQzrHOjt1lqVruvMF9x/Gesti%C3%B3n-Documental?node-id=390-519&t=BLVE68lb8aMjBG7q-0>
+## Design resources
+
+- Interface mockups in Figma: [Gestión Documental](https://www.figma.com/design/CivbQzrHOjt1lqVruvMF9x/Gesti%C3%B3n-Documental?node-id=390-519&t=BLVE68lb8aMjBG7q-0).
+- Screenshots of the real interface: [Screenshots](Screenshots).
+- Diagrams drawn with diagrams.net (draw.io). The editable files are in the `source` folder of the wiki repository, see [Architecture](Architecture#diagrams).

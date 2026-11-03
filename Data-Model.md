@@ -218,6 +218,8 @@ The default folder tree (63 nodes of sections, subsections, series and subseries
 
 ## Diagram
 
-<!-- Diagram placeholder: images/data-model-er.png (entity relationship diagram of the application tables, to be drawn from the relationship summary above) -->
+![Entity relationship diagram of the application tables](images/data-model-er.png)
 
-The relationship summary at the top of this page is the source for the entity relationship diagram. Framework tables (cache, jobs, sessions) are intentionally left out of the diagram.
+Source: [data-model-er.drawio](https://raw.githubusercontent.com/wiki/Joalregra/GeDocs/source/data-model-er.drawio)
+
+The diagram follows the relationship summary at the top of this page. Framework tables (cache, jobs, sessions, tokens) and the Spatie pivot tables are intentionally left out. Dashed lines are links without a foreign key. Crow's foot symbols: a bar means one, a circle means optional, a fork means many.

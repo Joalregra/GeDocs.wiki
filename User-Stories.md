@@ -2,6 +2,8 @@
 
 This page keeps the thirteen original user stories (HU001 to HU013) as the requirements of the project and adds the verified implementation status of every acceptance criterion. It was verified against upstream commit `4a17c20` (2026-04-08). The original wiki marked every story as "Implemented"; this page replaces that claim with a status per criterion.
 
+Original interface mockups: [Figma, "Gestión Documental"](https://www.figma.com/design/CivbQzrHOjt1lqVruvMF9x/Gesti%C3%B3n-Documental?node-id=390-519&t=BLVE68lb8aMjBG7q-0). The screenshots below were taken from a running instance (2 November 2026, local test data, browser window 1440 by 900 unless stated) and show the real interface, which can differ from the mockups. The complete set is on the [Screenshots](Screenshots) page.
+
 ## How to read this page
 
 | Status | Meaning |
@@ -40,7 +42,22 @@ Responsible: Lydia Sierra.
 
 As a user, I want to register, log in and recover my password to securely access the system.
 
-<!-- Screenshot placeholder: images/hu001-login.png (login screen: "Iniciar sesion" form with email, password, "Registrarse" button and password recovery link) -->
+![Login screen](images/hu001-login.png)
+
+*Login screen ("Iniciar sesion") with the password recovery link and the "Registrarse" button.*
+
+<details>
+<summary>More screenshots</summary>
+
+![Registration form](images/hu001-register.png)
+
+*Registration form. Choosing the role Aprendiz shows the "Ficha" (sheet) selector.*
+
+![Forgot password](images/hu001-forgot-password.png)
+
+*Password recovery request.*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -59,7 +76,18 @@ Responsible: Julio Alexis Hoyos.
 
 As an administrator, I want to create, edit, delete and assign roles to users to control access and responsibilities within the system.
 
-<!-- Screenshot placeholder: images/hu002-inbox.png (inbox screen: request list on the left, reader panel on the right, with the "Asignar fecha limite" button) -->
+![Apprentices list](images/hu002-users-list.png)
+
+*"Lista de Aprendices": search, filter and status (active or pending) of each user.*
+
+<details>
+<summary>More screenshots</summary>
+
+![User details](images/hu002-users-detail.png)
+
+*"Detalles de Usuario" with the sheets of the user and the "Editar" and "Borrar" actions.*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -71,7 +99,7 @@ As an administrator, I want to create, edit, delete and assign roles to users to
 | Export user list to Excel | Not implemented | The only Excel export is the PQRS register |
 | Deletion of users or sheets | Implemented | `DELETE /api/users/{id}`, `DELETE /api/sheets/{id}` (soft delete) |
 
-Corrections to the original notes: the story text mentions a prototype of the inbox, which belongs to HU008. Users are managed from the settings menu, not from the dashboard.
+Corrections to the original notes: the original prototype image of this story was an inbox screenshot, which belongs to HU008, so it was replaced by the users screens. Users are managed from the settings menu, not from the dashboard.
 
 ---
 
@@ -81,7 +109,22 @@ Responsible: Sebastian Castellanos and Juan Manuel Velez.
 
 As an administrator, I want to create, edit and delete sheets and assign instructors to organize the training system by groups.
 
-<!-- Screenshot placeholder: images/hu003-explorer.png (explorer with "Mis Fichas" panel, year folder, "Acciones" menu showing Nueva Carpeta, Subir Archivo, Crear PDF, Generar TRD) -->
+![Sheets list](images/hu003-sheets.png)
+
+*"Lista de Fichas" with the number of apprentices, the state and the "Nueva ficha" button (Admin only).*
+
+<details>
+<summary>More screenshots</summary>
+
+![Sheets in the explorer](images/hu003-explorer-sheets.png)
+
+*"Mis Fichas": the explorer lists the sheets the user belongs to.*
+
+![Explorer actions](images/hu003-explorer-actions.png)
+
+*"Acciones" menu: Nueva Carpeta, Subir Archivo, Crear PDF and Generar TRD.*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -101,7 +144,18 @@ Responsible: Julio Alexis Hoyos and Juan Manuel Velez.
 
 As an administrator or instructor, I want to create, edit and delete dependencies (series and subseries) to classify documents according to archival standards.
 
-<!-- Screenshot placeholder: images/hu004-dependency-selector.png (reader panel with the dependency dropdown "Seleccionar Dependencia") -->
+![Dependencies list](images/hu004-dependencies.png)
+
+*"Dependencias": one entry per dependency and sheet. Every sheet has its own "Ventanilla Unica".*
+
+<details>
+<summary>More screenshots</summary>
+
+![Dependency selector in a PQR](images/hu004-dependency-selector.png)
+
+*In the PQR reader panel, Admin and Instructor assign the request to a dependency ("Seleccionar Dependencia").*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -121,7 +175,22 @@ Responsible: Julio Alexis Hoyos.
 
 As an instructor or administrator, I want to create folders, sections, series and subseries to organize documents hierarchically according to the applicable regulations.
 
-<!-- Screenshot placeholder: images/hu005-create-year.png (dialog "Crear Nuevo Año" over the yearly periods screen) -->
+![Folder tree with series and subseries](images/hu005-folder-tree.png)
+
+*Year 2026 of a sheet. The "Carpetas" panel shows sections, series and subseries (for example Gerencia General, ACTAS and Actas Junta Directiva). The panel starts collapsed and opens with the circular arrow button; the screenshot was taken at 1920 pixels wide.*
+
+<details>
+<summary>More screenshots</summary>
+
+![Yearly periods](images/hu005-yearly-periods.png)
+
+*"Periodos Anuales" of a sheet.*
+
+![Create year dialog](images/hu005-create-year.png)
+
+*"Crear Nuevo Año": the system generates the default folder structure.*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -140,7 +209,22 @@ Responsible: Julio Alexis Hoyos and Luisa Coy.
 
 As an apprentice, instructor or dependency, I want to upload PDFs with automatic validation to ensure traceability and digital preservation.
 
-<!-- Screenshot placeholder: images/hu006-attachments.png (PQR form attachment control and the data protection consent line) -->
+![Upload dialog](images/hu006-upload-modal.png)
+
+*"Subir archivos": drag and drop or the "Elegir archivos" button.*
+
+<details>
+<summary>More screenshots</summary>
+
+![File selected for upload](images/hu006-upload-selected.png)
+
+*Selected file ready to upload, inside the folder of a dependency.*
+
+![File uploaded](images/hu006-file-uploaded.png)
+
+*Uploaded file with the standardized name (hierarchy code, `ENV`, year, sequence, short hash and original name) and the short hash shown next to it.*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -160,7 +244,22 @@ Responsible: Juan Manuel Rios and Lydia Sierra.
 
 As an administrator, instructor or dependency, I want to set response deadlines and generate official acts to ensure compliance and traceability of PQRS.
 
-<!-- Screenshot placeholder: images/hu007-deadline-menu.png (reader panel with the deadline menu offering 10, 15 and 30 days) -->
+![Deadline colors in the inbox](images/hu007-deadline-colors.png)
+
+*Inbox cards with the deadline ("Límite") in green, yellow and red according to the remaining time. A request without deadline shows "Sin asignar". Screenshot of a tall window (1440 by 1250).*
+
+<details>
+<summary>More screenshots</summary>
+
+![Deadline menu](images/hu007-deadline-menu.png)
+
+*"Asignar fecha límite": 10, 15 or 30 days. The button appears only while the PQR has no deadline.*
+
+![Expired section](images/hu007-expired-section.png)
+
+*"Vencidos": pending requests whose deadline passed are archived automatically and listed here.*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -180,7 +279,26 @@ Responsible: Luisa Coy.
 
 As a dependency or single window service, I want to accept, reject, classify and filter PQRS to manage requests according to regulations.
 
-<!-- Screenshot placeholder: images/hu008-pqr-form.png (form "Diligenciar PQRS" with name, sheet, document, email, request type, subject, description, attachments and consent) -->
+![Inbox with filters](images/hu008-inbox-filters.png)
+
+*"Bandeja de Entrada" with the search box, request type chips (Peticiones, Quejas, Reclamos, Sugerencias, Otro), the month and the sheet or dependency filter.*
+
+<details>
+<summary>More screenshots</summary>
+
+![PQR reader panel](images/hu008-pqr-reader.png)
+
+*Reader panel: requester data, description, attachments, the assigned dependency, the deadline and the response box ("Generar Respuesta (PDF)").*
+
+![Outbox](images/hu008-outbox.png)
+
+*"Bandeja de Salida": answered and closed requests ("Respondida").*
+
+![PQR creation form](images/hu008-pqr-form.png)
+
+*"Diligenciar PQRS": name, sheet, document, email, request type, subject, description, attachments and the data protection consent (Law 1581 of 2012). The page requires login.*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -205,7 +323,26 @@ Responsible: Julio Alexis Hoyos.
 
 As a user or dependency, I want to search documents with multiple filters and download them for quick access.
 
-<!-- Screenshot placeholder: images/hu009-file-menu.png (explorer toolbar with search, dependency filter, list and grid toggle, and the item menu: Descargar, Detalles, Editar, Mover, Mover a la papelera) -->
+![File menu](images/hu009-file-menu.png)
+
+*Selected file with the selection bar and the item menu: Descargar, Detalles, Editar, Mover and Mover a la papelera.*
+
+<details>
+<summary>More screenshots</summary>
+
+![Explorer toolbar](images/hu009-explorer-toolbar.png)
+
+*Toolbar: search box, dependency filter, list and grid toggle and the "Acciones" menu.*
+
+![File details](images/hu009-file-details.png)
+
+*"Detalles": type, last modification, section code, parent folder and classification.*
+
+![Electronic index](images/hu009-electronic-index.png)
+
+*"Indice Electrónico" of a dependency: radicado, dates, management number, dependency and hash. With the default folder tree it can take close to a minute to load (see [Known Issues](Known-Issues)).*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -226,7 +363,22 @@ Responsible: Julio Alexis Hoyos.
 
 As an administrator or instructor, I want to delete and restore documents to maintain order without losing traceability.
 
-<!-- Screenshot placeholder: images/hu010-trash.png (trash screen "Archivo / Papelera" listing a trashed file with a restore icon) -->
+![Trash with a file](images/hu010-trash.png)
+
+*"Archivo / Papelera": trashed file with the restore button.*
+
+<details>
+<summary>More screenshots</summary>
+
+![Confirm deletion](images/hu010-confirm-trash.png)
+
+*"Confirmar Eliminación" before a file is moved to the trash.*
+
+![Empty trash](images/hu010-trash-empty.png)
+
+*Empty state of the trash.*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -247,7 +399,18 @@ As an administrator, I want to manage notifications to stay informed about deadl
 
 The acceptance criteria of this story in the original wiki repeat the sheet management criteria of HU003 (CRUD of sheets, instructor assignment, apprentices per sheet, filters). Those are covered under [HU003](#hu003-sheets-and-instructor-management). The criteria specific to notifications are:
 
-<!-- Screenshot placeholder: images/hu011-notifications.png (notifications page with the settings menu and the bell dropdown "No hay notificaciones pendientes sin leer") -->
+![Notifications of an instructor](images/hu011-notifications.png)
+
+*Notifications of an Instructor: "Nuevo Aprendiz" request waiting for approval. The settings menu of an Instructor has no "Instructores" or "Fichas" entries.*
+
+<details>
+<summary>More screenshots</summary>
+
+![Access request](images/hu011-notification-detail.png)
+
+*"Solicitud de Acceso" with the requester data and the "Aceptar" and "Rechazar" buttons.*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -267,7 +430,22 @@ Responsible: Luisa Coy, Juan Manuel Rios and Lydia Sierra.
 
 As a system, I want to automatically generate acts with unique radicados to maintain legal evidence of important events.
 
-<!-- Screenshot placeholder: images/hu012-notification-email.png (mobile email "Respuesta a tu Peticion" sent by the system with the title "Sistema Gestión Documental") -->
+![Response letter editor](images/hu012-response-letter.png)
+
+*Response letter editor of a PQR (`/pqr/responder/{id}`): letter format, recipient, subject, body, signature, supporting files and "Crear PDF y Responder". Full page screenshot.*
+
+<details>
+<summary>More screenshots</summary>
+
+![PDF builder](images/hu012-create-pdf.png)
+
+*"Crear PDF": manual builder for letters, circulars, acts, reports and certificates, reached from the explorer.*
+
+![Response email](images/notification-email.png)
+
+*Email received by the citizen when a PQR is answered ("Sistema Gestión Documental"). This is the only notification email of the system; acts are not generated.*
+
+</details>
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|
@@ -289,7 +467,9 @@ Responsible: Julio Alexis Hoyos.
 
 As a user with permissions, I want to download documents individually or in bulk to access files offline.
 
-<!-- Screenshot placeholder: images/hu013-download.png (explorer with one selected file, selection bar and the browser download of a file named with the 000-ENV-2026-001 pattern) -->
+![Selection bar](images/hu013-selection-bar.png)
+
+*One selected file: the selection bar offers trash, download (single file or ZIP of the selection) and more options.*
 
 | Acceptance criterion | Status | Notes and evidence |
 |---|---|---|

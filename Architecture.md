@@ -112,12 +112,50 @@ There are no custom configuration files. The package configuration files that ma
 
 ## Diagrams
 
-The original wiki contained a functional diagram, a component diagram, an implementation diagram, a class diagram and a navigation diagram. Several of them describe features that do not exist (PDF/A conversion, audit log, folder deadlines, JWT, NAS storage, acts). The corrected versions to draw are:
+The original wiki contained a functional diagram, a component diagram, an implementation diagram, a class diagram and a navigation diagram. Several of them described features that do not exist (PDF/A conversion, audit log, folder deadlines, JWT, NAS storage, acts). The diagrams below were redrawn from the code. The editable draw.io files are stored in the `source` folder of the wiki repository and linked below (open them with diagrams.net).
 
-<!-- Diagram placeholder: images/architecture-component.png (component diagram: browser, Laravel app with web and api routes, MySQL, public storage disk, SMTP) -->
-<!-- Diagram placeholder: images/architecture-functional.png (functional diagram of the real modules) -->
-<!-- Diagram placeholder: images/architecture-deployment.png (deployment diagram: browser, web server with PHP, MySQL, storage, SMTP) -->
-<!-- Diagram placeholder: images/architecture-classes.png (class diagram of the eight real models) -->
-<!-- Diagram placeholder: images/architecture-navigation.png (navigation diagram of the real pages) -->
+### Functional diagram
 
-Use the summaries on this page, the [Data Model](Data-Model) and the [Modules](Modules) page as the source for each diagram. Do not include elements listed under "Not implemented" in [Modules](Modules#not-implemented).
+Actors, access, core modules, support services and storage.
+
+![Functional diagram](images/architecture-functional.png)
+
+Source: [architecture-functional.drawio](https://raw.githubusercontent.com/wiki/Joalregra/GeDocs/source/architecture-functional.drawio)
+
+### Component diagram
+
+Frontend modules, controllers, services, database tables, roles and external services.
+
+![Component diagram](images/architecture-component.png)
+
+Source: [architecture-component.drawio](https://raw.githubusercontent.com/wiki/Joalregra/GeDocs/source/architecture-component.drawio)
+
+### Deployment diagram
+
+Browser, application server, database, file storage and the mail server.
+
+![Deployment diagram](images/architecture-deployment.png)
+
+Source: [architecture-deployment.drawio](https://raw.githubusercontent.com/wiki/Joalregra/GeDocs/source/architecture-deployment.drawio)
+
+### Domain model (class diagram)
+
+The eight Eloquent models and the two package classes they relate to. The database view is in the [Data Model](Data-Model).
+
+![Class diagram](images/architecture-classes.png)
+
+Source: [architecture-classes.drawio](https://raw.githubusercontent.com/wiki/Joalregra/GeDocs/source/architecture-classes.drawio)
+
+### Navigation diagram
+
+Pages of the interface by role. The page map with routes is in the [API Reference](API-Reference#web-pages).
+
+![Navigation diagram](images/architecture-navigation.png)
+
+Source: [architecture-navigation.drawio](https://raw.githubusercontent.com/wiki/Joalregra/GeDocs/source/architecture-navigation.drawio)
+
+Do not add elements listed under "Not implemented" in [Modules](Modules#not-implemented) when these diagrams are updated.
+
+## Design mockups
+
+The interface was designed in Figma before it was built: [Gestión Documental mockups](https://www.figma.com/design/CivbQzrHOjt1lqVruvMF9x/Gesti%C3%B3n-Documental?node-id=390-519&t=BLVE68lb8aMjBG7q-0). The running interface differs from the mockups in some places. Screenshots of the real system are on the [Screenshots](Screenshots) page.

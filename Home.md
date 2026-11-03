@@ -4,6 +4,10 @@ GeDocs is a document management system developed for SENA (Servicio Nacional de 
 
 This wiki documents the system as it exists in the code. It replaces the earlier documentation, which described features that were planned but not built. The upstream source repository is <https://github.com/LydiaSierra/GeDocs>. Content was verified against upstream commit `4a17c20` (2026-04-08).
 
+![GeDocs inbox](images/hu008-inbox-filters.png)
+
+*The inbox ("Bandeja de Entrada") of GeDocs. More screens are on the [Screenshots](Screenshots) page, and the original design is in the [Figma mockups](https://www.figma.com/design/CivbQzrHOjt1lqVruvMF9x/Gesti%C3%B3n-Documental?node-id=390-519&t=BLVE68lb8aMjBG7q-0).*
+
 ## What the system does today
 
 - Registration with approval, login and password recovery for four roles: Admin, Instructor, Aprendiz and Dependencia.
@@ -23,6 +27,7 @@ The original objectives included conversion to PDF/A, duplicate detection by has
 | If you want to | Read |
 |---|---|
 | Install and run the project | [Getting Started](Getting-Started) |
+| See the interface | [Screenshots](Screenshots) and the [Figma mockups](https://www.figma.com/design/CivbQzrHOjt1lqVruvMF9x/Gesti%C3%B3n-Documental?node-id=390-519&t=BLVE68lb8aMjBG7q-0) |
 | Understand how it is built | [Architecture](Architecture) and [Data Model](Data-Model) |
 | Know who can do what | [Roles and Permissions](Roles-and-Permissions) |
 | See what each module does | [Modules](Modules) |

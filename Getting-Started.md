@@ -91,6 +91,26 @@ The same archiving also runs every time the PQR list is requested, so the applic
 
 `composer setup` runs `composer install`, copies `.env.example` to `.env`, generates the key, runs `migrate --force`, runs `npm install` and builds the assets. It does not seed the database, create the storage link or create the MySQL database.
 
+## Local test data (optional)
+
+For development, the fork includes an additional seeder that fills the database with data to interact with. It is not part of the upstream repository and must never be run in production.
+
+```bash
+php artisan db:seed --class=LocalTestDataSeeder
+```
+
+Run it after `migrate` and `db:seed`. It only adds rows: it never deletes or truncates anything, keeps the existing users (including the administrator) and can be executed several times without duplicating data.
+
+| Created | Detail |
+|---|---|
+| Sheets | `3002085`, `3002086` and `3002082`, each with its "Ventanilla Unica" dependency and the folders of the current year (default tree of 63 folders) |
+| Dependencies | Recursos Humanos, Sistemas, Académica and Financiera in the sheet `3002085`, each with its folder |
+| Users | `instructor@test.com` (Instructor), `dependent@test.com` (Dependencia), `user@test.com` (Aprendiz) and `pending@test.com` (Aprendiz with status `pending` and a registration notification for the instructor). The password of all of them is `password` |
+| PQRS | 11 requests in every state: pending within the deadline (green, yellow, red and without deadline), pending and overdue, archived, answered and closed |
+| Communications | A message that asks the citizen for a reply, with a public link valid for 7 days. The command prints the link |
+
+Files are not created: upload a PDF from the explorer to have one.
+
 ## First steps after installation
 
 1. Open `http://localhost:8000` and log in with the seeded administrator.

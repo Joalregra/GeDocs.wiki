@@ -66,7 +66,26 @@ Carried over from the original plan (P-01 to P-12) and corrected where the code 
 | P-11 | Upload state | Upload, close the modal, upload again | The upload button is not stuck on "Uploading" |
 | P-12 | Table scroll | Open a sheet with more than 20 files in the electronic index | The table header stays fixed while scrolling |
 
-Items P-02, P-04 and P-06 were rewritten because the original plan described a counter per group and a name format (`2026-Ex-001-008-...`) that the current code does not produce. Items P-01, P-03, P-05 and P-07 to P-12 keep the original intent. Their interface details (labels, shortened hash, centering, sticky header) were not re-verified against the running interface.
+Items P-02, P-04 and P-06 were rewritten because the original plan described a counter per group and a name format (`2026-Ex-001-008-...`) that the current code does not produce.
+
+### Manual run of 2 November 2026
+
+The checklist was partly executed by hand on a local instance (Chromium, local test data, user Admin). Only what was actually observed is marked as verified.
+
+| ID | Result | Evidence |
+|---|---|---|
+| P-01 | Verified for the upload itself: the PDF appears in the folder after the upload. The "button enabled again" part was not exercised | ![File uploaded](images/hu006-file-uploaded.png) |
+| P-02 | Verified for the first file: code `001`. Continuity of the sequence was not exercised | Same screenshot |
+| P-03 | Verified: the list shows the short hash `[c2c61966]` and the full 64 character SHA256 is in the tooltip of that label | Same screenshot |
+| P-04 | Verified: `201-ENV-2026-001-c2c6196690-sample-report.pdf` | Same screenshot |
+| P-05, P-06 | Not run | |
+| P-07 | Verified: list view shows code, name and short hash | ![Item menu](images/hu009-file-menu.png) |
+| P-08 | Verified: the index shows a truncated hash and not the physical path. The page needed close to a minute to load with the default folder tree | ![Electronic index](images/hu009-electronic-index.png) |
+| P-09 to P-12 | Not run (search, empty folder state, upload button state, sticky header) | |
+
+The test file was moved to the trash and restored during the run, which also exercised that flow:
+
+![Trash](images/hu010-trash.png)
 
 ## Historical QA campaign
 

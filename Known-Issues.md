@@ -62,3 +62,9 @@ Severity scale: High (data exposure, unauthorized change or data loss), Medium (
 | KI-37 | Low | The Composer audit ignores the advisory `PKSA-365x-2zjk-pt47` and `laravel/sanctum` is required with the constraint `*` | `composer.json` | Review the advisory and pin the version |
 | KI-38 | Low | The repository has no `LICENSE` file although `composer.json` declares MIT. There is no Docker setup (Sail is installed but not published) and no CI workflow | Repository root | Add the files the project intends to provide |
 | KI-39 | Low | The interface is Spanish only: all strings in the React code are hard coded, and the Laravel language files are not used by the interface | `resources/js`, `lang/` | Introduce an i18n layer if multiple languages are required |
+
+## Performance
+
+| ID | Severity | Issue | Evidence | Recommendation |
+|---|---|---|---|---|
+| KI-40 | Medium | The electronic index walks the whole folder tree of the year and requests the explorer data once per folder, one after the other. With the default tree of 63 folders per sheet (plus one folder per dependency) the page stayed on "Cargando archivos..." for close to a minute in a local test. Observed on 2 November 2026, not measured with a profiler | `resources/js/context/ElectronicIndexContext/ElectronicIndexContext.jsx` (`loadExplorerFiles`, breadth first loop with `await fetchExplorerNode`) | Add one backend endpoint that returns the files of a sheet and year with their folder path, filtered by dependency, and call it once |

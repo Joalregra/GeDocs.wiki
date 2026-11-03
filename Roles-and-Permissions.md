@@ -81,3 +81,13 @@ A `rejected` account is not blocked at login, because the login check only tests
 | Archive (expired PQRS) table | An Aprendiz sees only the PQRS of the own dependency |
 
 The interface reads the role from `auth.user.roles[0].name`, so a user with several roles is treated as having the first one.
+
+### Settings menu of an Admin and of an Instructor
+
+The same menu changes with the role. The Admin sees "Aprendices", "Instructores" and "Fichas":
+
+![Settings menu of an Admin](images/hu002-users-list.png)
+
+The Instructor sees, besides the profile entry, only "Aprendices", "Notificaciones" and "Dependencias", and receives the registration requests of the apprentices of their sheets:
+
+![Settings menu of an Instructor](images/hu011-notifications.png)
